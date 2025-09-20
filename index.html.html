@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Dita & Iki</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6d4c41; /* Coklat Kopi */
+            --secondary-color: #f5f5f5; /* Krem muda */
+            --text-color: #3e2723; /* Coklat tua */
+            --gold-color: #b08d57; /* Emas */
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            overflow: hidden; /* Mencegah scroll saat cover aktif */
+        }
+
+        .cover {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* MENGGANTI FOTO DENGAN GRADASI WARNA ELEGAN */
+            background: linear-gradient(135deg, var(--primary-color), #8a6d62);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            z-index: 100;
+            transition: opacity 1.5s ease;
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+        }
+
+        .cover h1, .cover p {
+            margin: 10px 0;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .cover h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+        }
+
+        .cover p {
+            font-size: 1.2rem;
+        }
+
+        .open-button {
+            margin-top: 30px;
+            padding: 12px 25px;
+            background-color: var(--gold-color);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .open-button:hover {
+            background-color: #c9a56a;
+        }
+
+        #main-content {
+            display: none; /* Sembunyikan konten utama awalnya */
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeIn 2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+        }
+
+        .couple-name {
+            font-size: 3.5rem;
+            margin: 20px 0;
+            color: var(--gold-color);
+        }
+
+        .parents-info, .event-details {
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        
+        .event-card h3 {
+            font-size: 2rem;
+            margin-top: 0;
+        }
+
+        #countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .timer-box {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            width: 70px;
+        }
+
+        .timer-box span {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .timer-box p {
+            margin: 0;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            text-decoration: none;
+            color: white;
+            background-color: var(--primary-color);
+            border-radius: 25px;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #8a6d62;
+            transform: translateY(-2px);
+        }
+        
+        footer {
+            margin-top: 50px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cover" id="cover">
+        <div class="cover-content">
+            <p>The Wedding Of</p>
+            <h1>Dita & Iki</h1>
+            <p>Kepada Bapak/Ibu/Saudara/i,</p>
+            <p>Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir di acara pernikahan kami.</p>
+            <button class="open-button" id="open-invitation">Buka Undangan</button>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <header>
+            <h2>The Wedding Of</h2>
+            <h1 class="couple-name">Dita & Iki</h1>
+            <p>"Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya diantaramu rasa kasih dan sayang."</p>
+            <p>(QS. Ar-Rum: 21)</p>
+        </header>
+
+        <section class="parents-info">
+            <h3>Dita Noviyantii (Dita)</h3>
+            <p>Putri dari Bapak Yadi Mulyadi & Ibu Sumarni</p>
+            <br>
+            <h3>Rizki Maulana (Iki)</h3>
+            <p>Putra dari Bapak Junaedi & Ibu Nunung Nurhaeni</p>
+        </section>
+        
+        <section class="event-details">
+            <div class="event-card">
+                <h3>Akad & Resepsi</h3>
+                <p>Insya Allah akan diselenggarakan pada:</p>
+                <p><strong>Sabtu, 11 Oktober 2025</strong></p>
+                <p>Pukul: <strong>09.00 WIB s/d Selesai</strong></p>
+                <p>Bertempat di:</p>
+                <p><strong>Jl. Cibuntu Timur Gg. W. Sutarja I No. 30, Bandung</strong></p>
+                <div class="action-buttons">
+                    <a href="https://maps.app.goo.gl/gHYQsGeqwq3JGkRc7" target="_blank" class="btn">Lihat Peta Lokasi</a>
+                    <a href="https://www.google.com/calendar/render?action=TEMPLATE&text=Pernikahan%20Dita%20%26%20Iki&dates=20251011T020000Z/20251011T070000Z&details=Acara%20pernikahan%20Dita%20Noviyantii%20%26%20Rizki%20Maulana&location=Jl.%20Cibuntu%20Timur%20Gg.%20W.%20Sutarja%20I%20No.%2030,%20Bandung" target="_blank" class="btn">Simpan ke Kalender</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="countdown-section">
+            <h2>Menuju Hari Bahagia</h2>
+            <div id="countdown">
+                <div class="timer-box"><span id="days">00</span><p>Hari</p></div>
+                <div class="timer-box"><span id="hours">00</span><p>Jam</p></div>
+                <div class="timer-box"><span id="minutes">00</span><p>Menit</p></div>
+                <div class="timer-box"><span id="seconds">00</span><p>Detik</p></div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.</p>
+            <p>Atas kehadiran dan doanya, kami ucapkan terima kasih.</p>
+            <br>
+            <h2>Dita & Iki</h2>
+        </footer>
+    </div>
+
+    <!-- Perubahan di sini: Atribut 'controls' dihapus -->
+    <audio id="background-music" loop>
+        <source src="akad.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <script>
+        // Script to handle invitation opening and music
+        const openButton = document.getElementById('open-invitation');
+        const cover = document.getElementById('cover');
+        const mainContent = document.getElementById('main-content');
+        const audio = document.getElementById('background-music');
+
+        openButton.addEventListener('click', () => {
+            // Play music
+            audio.play().catch(error => {
+                // Tangani error jika pemutaran gagal (misalnya, karena kebijakan autoplay)
+                console.log("Autoplay was prevented or failed:", error);
+                // Anda bisa menambahkan UI untuk memberitahu pengguna agar memutar musik secara manual
+            });
+
+            // Animate cover out
+            cover.style.opacity = '0';
+            setTimeout(() => {
+                cover.style.display = 'none';
+            }, 1500); // Match CSS transition duration
+
+            // Show main content
+            document.body.style.overflow = 'auto'; // Allow scrolling again
+            mainContent.style.display = 'block';
+        });
+
+        // Countdown Timer Script
+        const countdownDate = new Date("October 11, 2025 09:00:00").getTime();
+
+        const countdownFunction = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = countdownDate - now;
+
+            if (distance < 0) {
+                clearInterval(countdownFunction);
+                document.getElementById("countdown-section").innerHTML = "<h2>Terima kasih atas doa restunya!</h2>";
+                return;
+            }
+
+            // Perhitungan berdasarkan waktu saat ini (20 September 2025)
+            // Hari ini adalah Sabtu, 20 September 2025. Pernikahan Sabtu, 11 Oktober 2025.
+            // Sisa hari: 21 hari
+            // Kode ini sebelumnya memiliki perhitungan yang sedikit membingungkan dengan 'fixedDays' dan 'nowForCalc'.
+            // Saya akan menyederhanakannya agar langsung menggunakan 'distance' yang sudah dihitung.
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days.toString().padStart(2, '0');
+            document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+
+        }, 1000);
+    </script>
+</body>
+</html>
